@@ -13,7 +13,9 @@ class TodoController extends Controller
      */
     public function index()
     {
-        //
+        $todos = Todo::currentUser()->orderBy('done', 'asc')->orderBy('updated_at', 'desc')->get();
+
+        return view('todos.index', compact('todos'));
     }
 
     /**
@@ -21,7 +23,7 @@ class TodoController extends Controller
      */
     public function create()
     {
-        //
+        return view('todos.create');
     }
 
     /**
@@ -29,7 +31,12 @@ class TodoController extends Controller
      */
     public function store(StoreTodoRequest $request)
     {
-        //
+        
+        $request->user()->todos()->create($request->validated());
+
+        return redirect()
+            ->route('todos.index')
+            ->with('success', 'Todo created successfully.');    
     }
 
     /**
@@ -45,7 +52,7 @@ class TodoController extends Controller
      */
     public function edit(Todo $todo)
     {
-        //
+        return view('todos.edit', compact('todo'));
     }
 
     /**
@@ -53,7 +60,11 @@ class TodoController extends Controller
      */
     public function update(UpdateTodoRequest $request, Todo $todo)
     {
-        //
+        $todo->update($request->validated());
+
+        return redirect()
+            ->route('todos.index')
+            ->with('success', 'Todo updated successfully.');
     }
 
     /**
@@ -61,6 +72,20 @@ class TodoController extends Controller
      */
     public function destroy(Todo $todo)
     {
-        //
+        $todo->delete();
+
+        return redirect()
+            ->route('todos.index')
+            ->with('success', 'Todo deleted successfully.');
+    }
+
+
+    public function toggleDone(Todo $todo)
+    {
+        $todo->toggleDone();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Todo status toggled successfully.');
     }
 }

@@ -1,11 +1,14 @@
 @extends('layouts.app')
 
+@section('title', "Login")
+
 @section('content') 
 <div class="card" style="max-width: 400px; margin: 0 auto;">
-    <div class="card-body">
-        <form method="POST" action="{{ route('auth.login') }}" novalidate>
-            @csrf
+    <h3 class="card-header">Login</h3>
 
+    <form method="POST" action="{{ route('auth.login') }}" novalidate>
+        @csrf
+        <div class="card-body">
             <div class="mb-3">
                 <label for="email">Email address</label>
                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" required autofocus>
@@ -19,9 +22,11 @@
                 <input type="password" class="form-control" id="password" name="password" required>
 
             </div>
-
+        </div>
+        <div class="card-footer">
             <button type="submit" class="btn btn-primary">Login</button>
-        </form>
-    </div>
+        </div>
+    </form>
+    
 </div>
 @endsection

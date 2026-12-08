@@ -9,6 +9,18 @@
     @yield("custom _styles")
 </head>
 <body>
+    @if(session()->has('success'))
+        <div class="alert alert-success alert-dismissible fade show mb-0 rounded-0" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+    @if(session()->has('fail'))
+        <div class="alert alert-danger alert-dismissible fade show mb-0 rounded-0" role="alert">
+            {{ session('fail') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
     @include('layouts.partials._navbar')
     <div class="container py-5">
         @yield('content')

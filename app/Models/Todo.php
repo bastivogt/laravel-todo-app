@@ -17,4 +17,16 @@ class Todo extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+
+    public function scopeCurrentUser($query)
+    {
+        return $query->where('user_id', auth()->id());
+    }
+
+    public function toggleDone()
+    {
+        $this->done = !$this->done;
+        $this->save();
+    }
 }

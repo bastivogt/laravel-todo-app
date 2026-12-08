@@ -16,12 +16,17 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (auth()->attempt($credentials)) {
-            return redirect()->intended('/');
+            return redirect()
+                ->route('todos.index')
+                ->with('success', 'Logged in successfully.');
         }
 
-        return back()->withErrors([
+        return back()
+        ->withErrors([
             'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        ])
+        ->onlyInput('email')
+        ->with('fail', 'Login failed.');
     }
 
     public function logout(Request $request)
@@ -30,6 +35,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('auth.show.login.form');
+        return redirect()
+            ->route('auth.show.login.form')
+            ->with('success', 'Logged out successfully.');
     }
 }
