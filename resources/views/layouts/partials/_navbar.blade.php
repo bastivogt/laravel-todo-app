@@ -34,7 +34,11 @@
           </li>
         @endguest
         @auth
-          <li class="nav-item">
+            <li class="nav-item d-flex align-items-center me-2">
+                <span class="navbar-text">Hello, {{ auth()->user()->name }}!</span>
+            </li>
+
+          <li class="nav-item d-flex align-items-center">
             <form method="POST" action="{{ route('auth.logout') }}">
               @csrf
               <button type="submit" class="nav-link btn btn-link" style="display: inline; padding: 0; border: none; background: none;">Logout</button>
