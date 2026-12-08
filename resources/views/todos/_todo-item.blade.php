@@ -1,5 +1,20 @@
-<div class="card mb-3">
-    <h3 class="card-header">
+<div @class([
+    'card', 
+    'mb-3',
+    'border-success' => $todo->done,
+    'border-danger' => !$todo->done,
+    ])>
+    <h3 @class([
+        'card-header',
+        'text-white',
+        'bg-success' => $todo->done,
+        'bg-danger' => !$todo->done,
+
+        'text-success' => $todo->done,
+        'text-danger' => !$todo->done,
+        'border-success' => $todo->done,
+        'border-danger' => !$todo->done,
+        ])>
         @if($todo->done)
             <del>{{ $todo->title }}</del>
         @else
@@ -20,7 +35,12 @@
         </p>
 
     </div>
-    <div class="card-footer">
+    <div @class([
+        'card-footer',
+        'bg-white',
+        'border-success' => $todo->done,
+        'border-danger' => !$todo->done,
+    ])>
         <div class="d-flex flex-wrap gap-2">
             <form action="{{ route('todos.toggle.done', $todo) }}" method="POST" class="d-inline">
                 @csrf
