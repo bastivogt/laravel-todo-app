@@ -18,6 +18,8 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function() {
     Route::get('auth/login', [AuthController::class, 'showLoginForm'])->name('auth.show.login.form');
     Route::post('auth/login', [AuthController::class, 'login'])->name('auth.login');
+    Route::get('auth/register', [AuthController::class, 'showRegisterForm'])->name('auth.show.register.form');
+    Route::post('auth/register', [AuthController::class, 'register'])->name('auth.register');
 });
 
 Route::middleware('auth')->group(function() {

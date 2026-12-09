@@ -3,7 +3,7 @@
 @section('title', "Login")
 
 @section('content') 
-<div class="card" style="max-width: 400px; margin: 0 auto;">
+<div class="card mb-3" style="max-width: 400px; margin: 0 auto;">
     <h3 class="card-header">Login</h3>
 
     <form method="POST" action="{{ route('auth.login') }}" novalidate>
@@ -28,5 +28,8 @@
         </div>
     </form>
     
+</div>
+<div style="max-width: 400px; margin: 0 auto;">
+    <a href="{{ route('auth.show.register.form') }}">Don't have an account? Register here.</a>
 </div>
 @endsection
