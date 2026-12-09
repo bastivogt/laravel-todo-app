@@ -24,9 +24,9 @@
     <div class="card-body">
         <p class="card-text">
             @if($todo->done)
-                <del>{{ $todo->description }}</del>
+                <del>{!! @nl2br(e($todo->description)) !!}</del>
             @else
-                {{ $todo->description }}
+               {!! @nl2br(e($todo->description)) !!}
             @endif
         </p>
         <p class="card-text">

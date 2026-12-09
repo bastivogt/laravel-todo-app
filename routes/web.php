@@ -15,6 +15,8 @@ Route::get('/', function () {
     return redirect()->route('todos.index');
 });
 
+Route::view('/offline', 'offline')->name('offline');
+
 Route::middleware('guest')->group(function() {
     Route::get('auth/login', [AuthController::class, 'showLoginForm'])->name('auth.show.login.form');
     Route::post('auth/login', [AuthController::class, 'login'])->name('auth.login');
