@@ -44,5 +44,5 @@
     </form>
 
 </div>
-
+<a href="{{ route('auth.show.login.form') }}">Back to Login</a>
 @endsection

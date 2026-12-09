@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Edit Password')
+
 @section('content')
 <div class="card mb-3">
     <h3 class="card-header">Edit Password</h3>
