@@ -15,8 +15,8 @@
           </li>
         @endguest
         @auth
-            <li class="nav-item d-flex align-items-center me-2">
-                <span class="navbar-text">Hello, {{ auth()->user()->name }}!</span>
+            <li class="nav-item d-flex align-items-center">
+                <a href="{{ route('auth.edit.profile') }}" class="nav-link">Hello, {{ auth()->user()->name }}!</a>
             </li>
 
           <li class="nav-item d-flex align-items-center">

@@ -32,7 +32,10 @@ Route::middleware('auth')->group(function() {
     Route::post('todos/{todo}/toggle-done', [TodoController::class, 'toggleDone'])->name('todos.toggle.done');
     
     Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
-
+    Route::get('auth/edit-profile', [AuthController::class, 'editProfile'])->name('auth.edit.profile');
+    Route::put('auth/update-profile', [AuthController::class, 'updateProfile'])->name('auth.update.profile');
+    Route::get('auth/edit-password', [AuthController::class, 'editPassword'])->name('auth.edit.password');
+    Route::put('auth/update-password', [AuthController::class, 'updatePassword'])->name('auth.update.password');
 });
 
 

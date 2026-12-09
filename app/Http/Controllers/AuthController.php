@@ -65,5 +65,55 @@ class AuthController extends Controller
         return redirect()
             ->route('todos.index')
             ->with('success', 'Registered successfully.');
-    }   
+    }  
+    
+    public function editProfile()
+    {
+        
+        return view('auth.edit-profile');
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,' . auth()->id(),
+        ]);
+
+        $user = auth()->user();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->save();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Profile updated successfully.');
+    }
+
+
+    public function editPassword()
+    {
+        return view('auth.edit-password');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required|string',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = auth()->user();
+
+        if (!\Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'Current password is incorrect.']);
+        }
+
+        $user->password = bcrypt($request->password);
+        $user->save();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Password updated successfully.');
+    }
 }
