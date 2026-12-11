@@ -1,14 +1,16 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Modules\Auth\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
     public function showLoginForm()
     {
-        return view('auth.login');
+        return view('auth-module::login');
     }
 
     public function login(Request $request)
@@ -16,17 +18,19 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (auth()->attempt($credentials)) {
+            $request->session()->regenerate();
+
             return redirect()
-                ->route('todos.index')
+                ->to(config('auth-module.redirect_after_auth'))
                 ->with('success', 'Logged in successfully.');
         }
 
         return back()
-        ->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])
-        ->onlyInput('email')
-        ->with('fail', 'Login failed.');
+            ->withErrors([
+                'email' => 'The provided credentials do not match our records.',
+            ])
+            ->onlyInput('email')
+            ->with('fail', 'Login failed.');
     }
 
     public function logout(Request $request)
@@ -40,10 +44,9 @@ class AuthController extends Controller
             ->with('success', 'Logged out successfully.');
     }
 
-
     public function showRegisterForm()
     {
-        return view('auth.register');
+        return view('auth-module::register');
     }
 
     public function register(Request $request)
@@ -54,30 +57,31 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $user = \App\Models\User::create([
+        $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
         ]);
 
         auth()->login($user);
+        $request->session()->regenerate();
 
         return redirect()
-            ->route('todos.index')
+            ->to(config('auth-module.redirect_after_auth'))
             ->with('success', 'Registered successfully.');
-    }  
-    
+    }
+
     public function editProfile()
     {
-        
-        return view('auth.edit-profile');
+
+        return view('auth-module::edit-profile');
     }
 
     public function updateProfile(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . auth()->id(),
+            'email' => 'required|string|email|max:255|unique:users,email,'.auth()->id(),
         ]);
 
         $user = auth()->user();
@@ -90,10 +94,9 @@ class AuthController extends Controller
             ->with('success', 'Profile updated successfully.');
     }
 
-
     public function editPassword()
     {
-        return view('auth.edit-password');
+        return view('auth-module::edit-password');
     }
 
     public function updatePassword(Request $request)
@@ -105,7 +108,7 @@ class AuthController extends Controller
 
         $user = auth()->user();
 
-        if (!\Hash::check($request->current_password, $user->password)) {
+        if (! \Hash::check($request->current_password, $user->password)) {
             return back()->withErrors(['current_password' => 'Current password is incorrect.']);
         }
 

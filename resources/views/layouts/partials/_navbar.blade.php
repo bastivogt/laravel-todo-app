@@ -11,7 +11,7 @@
       <ul class="navbar-nav mb-2 mb-lg-0">
         @guest
           <li class="nav-item">
-            <a class="nav-link" href="{{ route('auth.login') }}">Login</a>
+            <a class="nav-link" href="{{ route('auth.show.login.form') }}">Login</a>
           </li>
         @endguest
         @auth

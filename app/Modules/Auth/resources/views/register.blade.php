@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(config('auth-module.layout'))
 
 @section('title', 'Register')
 

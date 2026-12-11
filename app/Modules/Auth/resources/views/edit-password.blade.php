@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(config('auth-module.layout'))
 
 @section('title', 'Edit Password')
 
@@ -34,5 +34,5 @@
 
     </form>
 </div>
-<a href="{{ route('todos.index') }}">Back to Todos</a>
+<a href="{{ url(config('auth-module.home_url')) }}">{{ config('auth-module.home_label') }}</a>
 @endsection
